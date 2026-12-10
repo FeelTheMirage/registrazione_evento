@@ -23,6 +23,8 @@
     .option-grid.centered { grid-template-columns: calc((100% - var(--space-3)) / 2); justify-content: center; }
     @media (max-width: 480px) { .option-grid.centered { grid-template-columns: 1fr; } }
     .guest + .guest { margin-top: 4px; }
+    .privacy-note { margin: 14px 0 0; text-align: center; font-size: 0.72rem; line-height: 1.5; color: var(--text-faint); }
+    .privacy-note a { color: var(--gold-light); }
   </style>
 </head>
 <body class="mirage">
@@ -123,6 +125,7 @@
         <button type="submit" class="btn" id="btn-submit">
           <span id="btn-label">Conferma Registrazione</span>
         </button>
+        <p class="privacy-note">Inviando la registrazione dichiari di aver letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
       </div>
 
     </form>
