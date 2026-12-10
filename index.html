@@ -238,6 +238,13 @@
       formData.append('tipo',    'lista');
       formData.append('qty',     1);
       formData.append('ref',     REF);
+      if (i === 0) {
+        // Dati per la mail di conferma (usati dall'Apps Script)
+        formData.append('gruppo',       persone.length);
+        formData.append('partecipanti', persone.slice(1).map(x => `${x.nome} ${x.cognome}`).join(' | '));
+        formData.append('evento',       (document.querySelector('.logo-date')?.textContent || '').trim());
+        formData.append('prezzi',       (document.querySelector('.notice p')?.textContent || '').replace(/\s+/g, ' ').trim());
+      }
       formData.append('note',    `[PR: ${REF}] ` + (i === 0
         ? (persone.length > 1 ? `[Referente gruppo di ${persone.length}] ` : '') + note
         : `Con ${referente}`));
